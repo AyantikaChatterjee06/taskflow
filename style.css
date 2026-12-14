@@ -80,3 +80,72 @@ body {
   color: var(--priority-low);
   background: var(--priority-low-bg);
 }
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: white;
+  border-bottom: 1px solid #d3dbe2;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-input,
+.task-select,
+.add-button {
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d3dbe2;
+  border-radius: 8px;
+}
+
+.task-input {
+  width: 16rem;
+}
+
+.add-button {
+  background: #0e6b73;
+  border-color: #0e6b73;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #0a4f56;
+}
+
+.task-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    padding: 1rem;
+  }
+
+  .task-input {
+    width: 100%;
+  }
+}
