@@ -1,0 +1,50 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #e8edf1;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.column {
+  min-height: 24rem;
+  padding: 1rem;
+  background: #dbe3e9;
+  border-radius: 8px;
+}
+
+.task-card {
+  margin-bottom: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: white;
+  border: 1px solid #d3dbe2;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.task-title {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.due-date {
+  color: #5d6b79;
+  font-size: 0.85rem;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
