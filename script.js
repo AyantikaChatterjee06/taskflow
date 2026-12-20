@@ -47,3 +47,29 @@ function render() {
 }
 
 render();
+const form = document.querySelector(".task-form");
+const titleInput = document.getElementById("task-title");
+const priorityInput = document.getElementById("task-priority");
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const title = titleInput.value.trim();
+  if (title === "") {
+    titleInput.focus();
+    return;
+  }
+
+  const newTask = {
+    id: Date.now(),
+    title: title,
+    priority: priorityInput.value,
+    status: "todo",
+    dueDate: ""
+  };
+
+  tasks.push(newTask);
+  render();
+
+  form.reset();
+  titleInput.focus();
+});
