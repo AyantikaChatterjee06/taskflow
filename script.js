@@ -1,0 +1,49 @@
+const tasks = [
+  { id: 1, title: "Plan next sprint", priority: "low", status: "todo", dueDate: "22 Dec" },
+  { id: 2, title: "Write project README", priority: "medium", status: "todo", dueDate: "18 Dec" },
+  { id: 3, title: "Fix login page bug", priority: "high", status: "todo", dueDate: "16 Dec" },
+  { id: 4, title: "Design dashboard layout", priority: "high", status: "doing", dueDate: "17 Dec" },
+  { id: 5, title: "Review pull requests", priority: "medium", status: "doing", dueDate: "19 Dec" },
+  { id: 6, title: "Set up Git repository", priority: "low", status: "done", dueDate: "14 Dec" }
+];
+const statuses = ["todo", "doing", "done"];
+
+function createCard(task) {
+  const card = document.createElement("article");
+  card.className = "task-card";
+
+  const priorityLabel = task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+
+  card.innerHTML = `
+    <h3 class="task-title"></h3>
+    <div class="task-meta">
+      <span class="priority priority-${task.priority}">${priorityLabel}</span>
+      <span class="due-date">${task.dueDate ? "Due " + task.dueDate : "No due date"}</span>
+    </div>
+  `;
+
+  card.querySelector(".task-title").textContent = task.title;
+  return card;
+}
+
+function render() {
+  statuses.forEach(function (status) {
+    const column = document.getElementById(status);
+    const list = column.querySelector(".task-list");
+    const count = column.querySelector(".count");
+
+    list.innerHTML = "";
+
+    const columnTasks = tasks.filter(function (task) {
+      return task.status === status;
+    });
+
+    columnTasks.forEach(function (task) {
+      list.appendChild(createCard(task));
+    });
+
+    count.textContent = "(" + columnTasks.length + ")";
+  });
+}
+
+render();
