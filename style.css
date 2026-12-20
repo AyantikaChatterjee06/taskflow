@@ -149,3 +149,32 @@ body {
     width: 100%;
   }
 }
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.action-button {
+  font: inherit;
+  min-width: 2rem;
+  padding: 0.2rem 0.5rem;
+  background: white;
+  border: 1px solid #d3dbe2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.action-button:hover:not(:disabled) {
+  background: #e8edf1;
+}
+
+.action-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.delete-button {
+  margin-left: auto;
+  color: #b3261e;
+}
