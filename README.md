@@ -1,6 +1,6 @@
 # TaskFlow: Collaborative Sprint & Kanban Workspace
 
-A browser-based Kanban board, built as part of my remote web development internship at SkillMe. This repository contains the Week 1 and Week 2 deliverables: the board layout (HTML and CSS) and the JavaScript that makes it interactive.
+A browser-based Kanban board, built as part of my remote web development internship at SkillMe. This repository contains the Week 1 to Week 3 deliverables: the board layout, the interactive JavaScript, and saving, importing and searching tasks.
 
 ## Features
 
@@ -9,9 +9,7 @@ A browser-based Kanban board, built as part of my remote web development interns
 - Three-column board: **To Do**, **In Progress** and **Done**, each with a task count
 - Task cards with a title, a priority label and a due date
 - Colour-coded priority labels (High, Medium, Low) styled with CSS variables
-- Add-task form in the header with a title input, a priority dropdown and a button
 - Responsive layout: the columns stack vertically on screens narrower than 700px
-- Semantic HTML with no inline styles
 
 ### Week 2: Interactivity
 
@@ -23,18 +21,26 @@ A browser-based Kanban board, built as part of my remote web development interns
 - Column counts update automatically
 - One click listener on the board handles every button (event delegation)
 
+### Week 3: Saving, importing and searching
+
+- Tasks are saved in `localStorage` and survive a page refresh
+- The app starts safely with an empty board if nothing is saved or the saved data is broken
+- **Import sample tasks** fetches 5 to-dos from the JSONPlaceholder API, with an "Importing..." state and a friendly error message if the request fails
+- Completed imported items go to Done, the rest to To Do
+- Live search filters cards by title as you type, without changing the saved data
+
 ## Built with
 
 - HTML5 (semantic elements such as `header`, `main`, `section` and `article`)
 - CSS3: Grid for the board layout, Flexbox for the header and card details, CSS variables for the priority colours, and a media query for small screens
-- JavaScript (vanilla): DOM manipulation, form events and event delegation
+- JavaScript (vanilla): DOM manipulation, events, event delegation, `localStorage`, `fetch` with `async` / `await`, and `try` / `catch`
 
 ## Project structure
 
     taskflow/
     ├── index.html   # page structure
     ├── style.css    # layout and styling
-    ├── script.js    # task data, render() and event handling
+    ├── script.js    # task data, saving, rendering and event handling
     └── README.md
 
 ## How to run
@@ -42,19 +48,16 @@ A browser-based Kanban board, built as part of my remote web development interns
 1. Download or clone this repository.
 2. Open `index.html` in any modern browser.
 
-No installation or build step is needed.
+No installation or build step is needed. The import button needs an internet connection.
 
 ## What I learned
 
-- Structuring a page with semantic HTML and sensible class names
-- Building side-by-side columns with CSS Grid
-- Styling one reusable card component that every task shares
-- Using CSS variables to manage colours in one place
-- Making a layout responsive with a media query
 - Keeping data in an array and redrawing the page from it
 - Handling events, including event delegation for dynamically created buttons
+- Saving and loading data with `localStorage`, `JSON.stringify` and `JSON.parse`
+- Fetching data from a public API and handling loading and error states
+- Filtering data live without changing the original list
 
 ## Roadmap
 
-- **Week 3:** save tasks with localStorage and import starter data from an API
 - **Week 4:** drag-and-drop, polish and deployment
