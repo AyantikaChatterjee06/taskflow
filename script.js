@@ -1,12 +1,21 @@
-console.log("script loaded");
-const tasks = [
-  { id: 1, title: "Plan next sprint", priority: "low", status: "todo", dueDate: "22 Dec" },
-  { id: 2, title: "Write project README", priority: "medium", status: "todo", dueDate: "18 Dec" },
-  { id: 3, title: "Fix login page bug", priority: "high", status: "todo", dueDate: "16 Dec" },
-  { id: 4, title: "Design dashboard layout", priority: "high", status: "doing", dueDate: "17 Dec" },
-  { id: 5, title: "Review pull requests", priority: "medium", status: "doing", dueDate: "19 Dec" },
-  { id: 6, title: "Set up Git repository", priority: "low", status: "done", dueDate: "14 Dec" }
-];
+const STORAGE_KEY = "taskflow-tasks";
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+let tasks = loadTasks();
 const statuses = ["todo", "doing", "done"];
 
 function createCard(task) {
@@ -77,6 +86,7 @@ form.addEventListener("submit", function (event) {
   };
 
   tasks.push(newTask);
+  saveTasks();
   render();
 
   form.reset();
@@ -105,6 +115,6 @@ board.addEventListener("click", function (event) {
     if (newPosition < 0 || newPosition >= statuses.length) return;
     tasks[index].status = statuses[newPosition];
   }
-
+  saveTasks();
   render();
 });
