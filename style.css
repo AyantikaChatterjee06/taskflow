@@ -205,3 +205,22 @@ body {
   min-height: 1.4em;
   color: #5d6b79;
 }
+.toolbar {
+  max-width: 1100px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 24rem;
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d3dbe2;
+  border-radius: 8px;
+}
+
+.search-input:focus {
+  outline: 3px solid #7cc4cb;
+  outline-offset: 1px;
+}

@@ -17,6 +17,7 @@ function saveTasks() {
 
 let tasks = loadTasks();
 const statuses = ["todo", "doing", "done"];
+let searchQuery = "";
 
 function createCard(task) {
   const card = document.createElement("article");
@@ -53,7 +54,7 @@ function render() {
     list.innerHTML = "";
 
     const columnTasks = tasks.filter(function (task) {
-      return task.status === status;
+      return task.status === status && task.title.toLowerCase().includes(searchQuery);;
     });
 
     columnTasks.forEach(function (task) {
@@ -158,3 +159,9 @@ async function importSampleTasks() {
 }
 
 importButton.addEventListener("click", importSampleTasks);
+const searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input", function () {
+  searchQuery = searchInput.value.trim().toLowerCase();
+  render();
+});
