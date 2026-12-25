@@ -118,3 +118,43 @@ board.addEventListener("click", function (event) {
   saveTasks();
   render();
 });
+const importButton = document.getElementById("import-button");
+const statusMessage = document.getElementById("status-message");
+
+async function importSampleTasks() {
+  importButton.disabled = true;
+  importButton.textContent = "Importing...";
+  statusMessage.textContent = "";
+
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+    if (!response.ok) {
+      throw new Error("Request failed with status " + response.status);
+    }
+
+    const todos = await response.json();
+    const priorities = ["low", "medium", "high"];
+
+    const imported = todos.map(function (todo, index) {
+      return {
+        id: Date.now() + index,
+        title: todo.title,
+        priority: priorities[index % priorities.length],
+        status: todo.completed ? "done" : "todo",
+        dueDate: ""
+      };
+    });
+
+    tasks.push(...imported);
+    saveTasks();
+    render();
+    statusMessage.textContent = "Imported " + imported.length + " sample tasks.";
+  } catch (error) {
+    statusMessage.textContent = "Could not import tasks. Check your internet connection and try again.";
+  } finally {
+    importButton.disabled = false;
+    importButton.textContent = "Import sample tasks";
+  }
+}
+
+importButton.addEventListener("click", importSampleTasks);
