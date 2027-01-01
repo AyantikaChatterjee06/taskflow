@@ -1,6 +1,9 @@
 # TaskFlow: Collaborative Sprint & Kanban Workspace
 
 A browser-based Kanban board, built as part of my remote web development internship at SkillMe. This repository contains the Week 1 to Week 3 deliverables: the board layout, the interactive JavaScript, and saving, importing and searching tasks.
+**Live demo:** https://ayantikachatterjee06.github.io/taskflow/
+
+![TaskFlow board](screenshot.png)
 
 ## Features
 
@@ -28,6 +31,11 @@ A browser-based Kanban board, built as part of my remote web development interns
 - **Import sample tasks** fetches 5 to-dos from the JSONPlaceholder API, with an "Importing..." state and a friendly error message if the request fails
 - Completed imported items go to Done, the rest to To Do
 - Live search filters cards by title as you type, without changing the saved data
+
+### Week 4: Dragging and Deployment
+
+- Drag and drop cards between columns, with a highlighted drop target
+- Keyboard-friendly buttons with visible focus styles
 
 ## Built with
 
