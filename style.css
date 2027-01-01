@@ -224,3 +224,22 @@ body {
   outline: 3px solid #7cc4cb;
   outline-offset: 1px;
 }
+.task-card {
+  cursor: grab;
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+}
+
+.column.drag-over {
+  background: #cfe6e8;
+  outline: 2px dashed #0e6b73;
+}
+
+.action-button:focus-visible,
+.import-button:focus-visible,
+.add-button:focus-visible {
+  outline: 3px solid #7cc4cb;
+  outline-offset: 2px;
+}
